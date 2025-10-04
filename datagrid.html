@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grid with DataTables</title>
+    <title>DataTables with Column Group Toggle</title>
     <!-- DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+    <!-- Buttons CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
     <!-- jQuery -->
     <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- DataTables JS -->
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+    <!-- Buttons JS -->
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -19,48 +23,72 @@
             width: 100%;
             border-collapse: collapse;
         }
+        .buttons-group {
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
-    <h1>Grid with DataTables</h1>
+    <h1>DataTables with Column Group Toggle</h1>
+    <div class="buttons-group">
+        <button id="togglePersonal">Toggle Personal Info</button>
+        <button id="toggleWork">Toggle Work Info</button>
+    </div>
     <table id="myGrid" class="display">
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Name</th>
+                <!-- Personal Info Columns -->
+                <th>First Name</th>
+                <th>Last Name</th>
                 <th>Email</th>
+                <!-- Work Info Columns -->
                 <th>Role</th>
+                <th>Department</th>
+                <th>Salary</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>1</td>
-                <td>John Doe</td>
+                <td>John</td>
+                <td>Doe</td>
                 <td>john@example.com</td>
                 <td>Admin</td>
+                <td>HR</td>
+                <td>5000</td>
             </tr>
             <tr>
                 <td>2</td>
-                <td>Jane Smith</td>
+                <td>Jane</td>
+                <td>Smith</td>
                 <td>jane@example.com</td>
                 <td>User</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Bob Johnson</td>
-                <td>bob@example.com</td>
-                <td>Editor</td>
+                <td>IT</td>
+                <td>4500</td>
             </tr>
         </tbody>
     </table>
 
     <script>
         $(document).ready(function() {
-            $('#myGrid').DataTable({
-                paging: false, // Disable pagination for a single-page grid
-                searching: true, // Enable search/filter
-                ordering: true, // Enable column sorting
-                info: false, // Hide "Showing X of Y entries"
+            var table = $('#myGrid').DataTable({
+                dom: 'Bfrtip',
+                paging: false,
+                searching: true,
+                ordering: true,
+            });
+
+            // Toggle Personal Info columns (indexes 1, 2, 3)
+            $('#togglePersonal').on('click', function() {
+                var columns = table.columns([1, 2, 3]);
+                columns.visible(!columns.visible()[0]);
+            });
+
+            // Toggle Work Info columns (indexes 4, 5, 6)
+            $('#toggleWork').on('click', function() {
+                var columns = table.columns([4, 5, 6]);
+                columns.visible(!columns.visible()[0]);
             });
         });
     </script>
